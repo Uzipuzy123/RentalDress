@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dk.rentaldress</groupId>
+    <artifactId>rental-dress</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>RentalDress</name>
+    <description>A layered (UI / BLL / DAL) JavaFX dress-rental system backed by SQL Server.</description>
+
+    <properties>
+        <!-- Compile against Java 17. You need JDK 17 or newer installed. -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Dependency versions kept in one place so they are easy to change. -->
+        <javafx.version>17.0.1</javafx.version>
+        <mssql.jdbc.version>13.4.0.jre11</mssql.jdbc.version>
+        <junit.version>5.10.2</junit.version>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX: only 'controls' is declared; 'base' and 'graphics' come in transitively. -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- Microsoft JDBC driver for SQL Server (used by the DAL layer). -->
+        <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>mssql-jdbc</artifactId>
+            <version>${mssql.jdbc.version}</version>
+        </dependency>
+
+        <!-- JUnit 5 for the unit tests in src/test/java (run with: mvn test). -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Controls the Java version used to compile. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+            <!-- Lets you launch the app with:  mvn clean javafx:run
+                 The mainClass points at the small launcher (dk.rentaldress.Main),
+                 which is NOT a JavaFX Application subclass. This avoids the common
+                 "JavaFX runtime components are missing" error. -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>dk.rentaldress.Main</mainClass>
+                </configuration>
+            </plugin>
+
+            <!-- Runs the JUnit 5 tests during 'mvn test'. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
